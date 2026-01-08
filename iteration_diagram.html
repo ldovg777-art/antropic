@@ -28,60 +28,163 @@
             margin-bottom: 20px;
         }
         .container {
-            max-width: 1400px;
+            max-width: 1600px;
             margin: 0 auto;
+        }
+        .top-controls {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+        }
+        .view-mode {
+            display: flex;
+            gap: 10px;
+        }
+        .view-btn {
+            padding: 10px 20px;
+            background: #0f3460;
+            border: 2px solid #0f3460;
+            border-radius: 5px;
+            color: #888;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+        .view-btn.active {
+            background: #00d4ff;
+            border-color: #00d4ff;
+            color: #1a1a2e;
+        }
+        .view-btn:hover:not(.active) {
+            border-color: #00d4ff;
+            color: #00d4ff;
+        }
+        .cycles-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .cycles-control label {
+            color: #00d4ff;
+        }
+        .cycles-control select {
+            padding: 8px 15px;
+            background: #0f3460;
+            border: 1px solid #1a4a7a;
+            border-radius: 5px;
+            color: #fff;
+            font-size: 14px;
         }
         .controls {
             background: #16213e;
             padding: 20px;
             border-radius: 10px;
             margin-bottom: 20px;
+        }
+        .phases-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(5, 1fr);
             gap: 15px;
         }
-        .control-group {
+        @media (max-width: 1200px) {
+            .phases-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        @media (max-width: 768px) {
+            .phases-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        .phase-card {
+            background: #1a1a2e;
+            border-radius: 8px;
+            padding: 15px;
+            border: 2px solid transparent;
+            transition: border-color 0.3s;
+        }
+        .phase-card.active {
+            border-color: #00d4ff;
+        }
+        .phase-card.disabled {
+            opacity: 0.4;
+        }
+        .phase-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .phase-title {
+            color: #00d4ff;
+            font-weight: bold;
+        }
+        .phase-toggle {
+            width: 40px;
+            height: 20px;
+            background: #0f3460;
+            border-radius: 10px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .phase-toggle.on {
+            background: #00d4ff;
+        }
+        .phase-toggle::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: #fff;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: left 0.3s;
+        }
+        .phase-toggle.on::after {
+            left: 22px;
+        }
+        .phase-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .phase-input {
             display: flex;
             flex-direction: column;
         }
-        .control-group label {
-            color: #00d4ff;
-            margin-bottom: 5px;
-            font-size: 12px;
-            text-transform: uppercase;
+        .phase-input label {
+            font-size: 10px;
+            color: #666;
+            margin-bottom: 2px;
         }
-        .control-group input, .control-group select {
-            padding: 8px;
-            border: 1px solid #0f3460;
-            border-radius: 5px;
-            background: #1a1a2e;
+        .phase-input input {
+            padding: 5px 8px;
+            background: #0f3460;
+            border: 1px solid #1a4a7a;
+            border-radius: 4px;
             color: #fff;
-            font-size: 14px;
+            font-size: 12px;
+            width: 100%;
         }
-        .control-group input:focus {
+        .phase-input input:focus {
             outline: none;
             border-color: #00d4ff;
         }
-        .phase-tabs {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 15px;
-        }
-        .phase-tab {
-            padding: 10px 20px;
-            background: #0f3460;
-            border: none;
-            border-radius: 5px;
+        .phase-time {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #0f3460;
+            font-size: 11px;
             color: #888;
-            cursor: pointer;
-            transition: all 0.3s;
         }
-        .phase-tab.active {
-            background: #00d4ff;
-            color: #1a1a2e;
-        }
-        .phase-tab:hover:not(.active) {
-            background: #1a4a7a;
+        .phase-time .value {
+            color: #4ade80;
+            font-weight: bold;
         }
         .canvas-container {
             background: #16213e;
@@ -91,7 +194,7 @@
         }
         canvas {
             width: 100%;
-            height: 500px;
+            height: 550px;
             background: #0f0f23;
             border-radius: 5px;
         }
@@ -106,6 +209,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
+            font-size: 13px;
         }
         .legend-color {
             width: 20px;
@@ -117,12 +221,50 @@
             height: 10px;
             border-radius: 50%;
         }
+        .animation-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            justify-content: center;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+        }
+        .btn:active {
+            transform: scale(0.95);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #00d4ff, #0099cc);
+            color: #fff;
+        }
+        .btn-secondary {
+            background: #0f3460;
+            color: #00d4ff;
+        }
+        .speed-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .speed-control input[type="range"] {
+            width: 100px;
+        }
         .info-panel {
             background: #16213e;
             padding: 20px;
             border-radius: 10px;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 20px;
         }
         .info-card {
@@ -149,11 +291,6 @@
             background: #0f3460;
             padding: 15px;
             border-radius: 8px;
-            margin-top: 15px;
-        }
-        .timeline-info h3 {
-            color: #ffd700;
-            margin-bottom: 10px;
         }
         .timeline-row {
             display: flex;
@@ -164,73 +301,53 @@
         .timeline-row:last-child {
             border-bottom: none;
         }
-        .btn-animate {
-            padding: 12px 30px;
-            background: linear-gradient(135deg, #00d4ff, #0099cc);
-            border: none;
-            border-radius: 5px;
-            color: #fff;
-            font-size: 16px;
-            cursor: pointer;
-            transition: transform 0.2s;
-        }
-        .btn-animate:hover {
-            transform: scale(1.05);
-        }
-        .btn-animate:active {
-            transform: scale(0.95);
-        }
-        .animation-controls {
+        .phase-colors {
             display: flex;
-            gap: 10px;
+            gap: 5px;
+            margin-top: 10px;
+        }
+        .phase-color-box {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            display: flex;
             align-items: center;
             justify-content: center;
-            margin-top: 15px;
-        }
-        .speed-control {
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            font-size: 10px;
+            color: #fff;
+            font-weight: bold;
         }
     </style>
 </head>
 <body>
     <div class="container">
         <h1>⚡ Iteration Process Diagram</h1>
-        <p class="subtitle">pH-метрия ADAM-6224 — Визуализация цикла измерений v36</p>
+        <p class="subtitle">pH-метрия ADAM-6224 — Визуализация полного цикла измерений v36</p>
 
-        <!-- Phase Tabs -->
-        <div class="phase-tabs">
-            <button class="phase-tab active" data-phase="0">Phase 1</button>
-            <button class="phase-tab" data-phase="1">Phase 2</button>
-            <button class="phase-tab" data-phase="2">Phase 3</button>
+        <!-- Top Controls -->
+        <div class="top-controls">
+            <div class="view-mode">
+                <button class="view-btn active" data-view="full">Полный цикл</button>
+                <button class="view-btn" data-view="phase1">Phase 1</button>
+                <button class="view-btn" data-view="phase2">Phase 2</button>
+                <button class="view-btn" data-view="phase3">Phase 3</button>
+                <button class="view-btn" data-view="phase4">Phase 4</button>
+                <button class="view-btn" data-view="phase5">Phase 5</button>
+            </div>
+            <div class="cycles-control">
+                <label>Циклов:</label>
+                <select id="numCycles">
+                    <option value="1">1 цикл</option>
+                    <option value="2" selected>2 цикла</option>
+                    <option value="3">3 цикла</option>
+                </select>
+            </div>
         </div>
 
-        <!-- Controls -->
-        <div class="controls" id="controls">
-            <div class="control-group">
-                <label>Start mV</label>
-                <input type="number" id="start_mV" value="-5000" step="100">
-            </div>
-            <div class="control-group">
-                <label>End mV</label>
-                <input type="number" id="end_mV" value="5000" step="100">
-            </div>
-            <div class="control-group">
-                <label>Step mV</label>
-                <input type="number" id="step_mV" value="500" step="50">
-            </div>
-            <div class="control-group">
-                <label>Period ms</label>
-                <input type="number" id="period_ms" value="100" step="10">
-            </div>
-            <div class="control-group">
-                <label>Settle ms</label>
-                <input type="number" id="settle_ms" value="50" step="10">
-            </div>
-            <div class="control-group">
-                <label>Pause ms</label>
-                <input type="number" id="pause_ms" value="500" step="50">
+        <!-- Phase Controls -->
+        <div class="controls">
+            <div class="phases-grid" id="phasesGrid">
+                <!-- Generated by JS -->
             </div>
         </div>
 
@@ -240,29 +357,34 @@
 
             <div class="legend">
                 <div class="legend-item">
-                    <div class="legend-color" style="background: #00d4ff;"></div>
-                    <span>Потенциал (mV)</span>
+                    <div class="phase-color-box" style="background: #00d4ff;">1</div>
+                    <div class="phase-color-box" style="background: #ff6b6b;">2</div>
+                    <div class="phase-color-box" style="background: #4ade80;">3</div>
+                    <div class="phase-color-box" style="background: #ffd700;">4</div>
+                    <div class="phase-color-box" style="background: #c084fc;">5</div>
+                    <span>Фазы (цвета)</span>
                 </div>
                 <div class="legend-item">
-                    <div class="legend-color" style="background: #ff6b6b; height: 2px; border-style: dashed;"></div>
-                    <span>Settle time</span>
-                </div>
-                <div class="legend-item">
-                    <div class="legend-dot" style="background: #4ade80;"></div>
+                    <div class="legend-dot" style="background: #fff; border: 2px solid #666;"></div>
                     <span>Точка измерения</span>
                 </div>
                 <div class="legend-item">
-                    <div class="legend-dot" style="background: #ffd700;"></div>
-                    <span>Snapshot (середина паузы)</span>
+                    <div class="legend-dot" style="background: #ffd700; width: 14px; height: 14px;"></div>
+                    <span>Snapshot</span>
                 </div>
                 <div class="legend-item">
-                    <div class="legend-color" style="background: rgba(255,215,0,0.3); height: 15px;"></div>
-                    <span>Пауза между фазами</span>
+                    <div class="legend-color" style="background: rgba(255,255,255,0.1); height: 15px;"></div>
+                    <span>Пауза</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: rgba(255,107,107,0.5); height: 2px; border-style: dashed;"></div>
+                    <span>Граница цикла</span>
                 </div>
             </div>
 
             <div class="animation-controls">
-                <button class="btn-animate" id="btnAnimate">▶ Анимация</button>
+                <button class="btn btn-primary" id="btnAnimate">▶ Анимация</button>
+                <button class="btn btn-secondary" id="btnReset">↺ Сброс</button>
                 <div class="speed-control">
                     <label>Скорость:</label>
                     <input type="range" id="speed" min="1" max="10" value="5">
@@ -276,73 +398,179 @@
                 <h3>📊 Расчётные параметры</h3>
                 <div class="timeline-info">
                     <div class="timeline-row">
-                        <span>Шагов в фазе:</span>
-                        <span class="value" id="infoSteps">—</span>
+                        <span>Активных фаз:</span>
+                        <span class="value" id="infoActivePhases">—</span>
                     </div>
                     <div class="timeline-row">
-                        <span>Время фазы:</span>
-                        <span class="value" id="infoPhaseTime">—</span>
-                    </div>
-                    <div class="timeline-row">
-                        <span>Время цикла (все фазы):</span>
+                        <span>Время 1 цикла:</span>
                         <span class="value" id="infoCycleTime">—</span>
                     </div>
                     <div class="timeline-row">
-                        <span>Измерений в фазе:</span>
-                        <span class="value" id="infoMeasurements">—</span>
+                        <span>Всего времени:</span>
+                        <span class="value" id="infoTotalTime">—</span>
+                    </div>
+                    <div class="timeline-row">
+                        <span>Всего измерений:</span>
+                        <span class="value" id="infoTotalMeasurements">—</span>
+                    </div>
+                    <div class="timeline-row">
+                        <span>Всего snapshots:</span>
+                        <span class="value" id="infoTotalSnapshots">—</span>
                     </div>
                 </div>
             </div>
 
             <div class="info-card">
-                <h3>⏱ Тайминг шага</h3>
+                <h3>⏱ Структура шага</h3>
                 <p>
-                    <strong>1.</strong> Установка напряжения<br>
-                    <strong>2.</strong> Ожидание <span class="value" id="infoSettle">—</span> (settle_ms)<br>
-                    <strong>3.</strong> <span style="color:#4ade80">● Измерение AI каналов</span><br>
+                    <strong>1.</strong> Установка напряжения на AO0<br>
+                    <strong>2.</strong> Ожидание settle_ms (стабилизация)<br>
+                    <strong>3.</strong> <span style="color:#4ade80">● Измерение 8 AI каналов</span><br>
                     <strong>4.</strong> Ожидание до конца period_ms<br>
-                    <strong>5.</strong> Переход к следующему шагу
+                    <strong>5.</strong> Переход к следующему шагу<br>
+                    <br>
+                    <em style="color:#888">После последнего шага → PAUSE</em>
                 </p>
             </div>
 
             <div class="info-card">
                 <h3>📸 Snapshot (снимок)</h3>
                 <p>
-                    В <strong>середине паузы</strong> после фазы делается snapshot —
-                    сохранение значений всех 8 каналов для расчёта pH.<br><br>
-                    <span style="color:#ffd700">● Snapshot</span> используется в формулах:
-                    <br>• <code>pH = f(I_ph1, I_ph2)</code>
-                    <br>• <code>Ratio = I_cat / I_an</code>
+                    В <strong style="color:#ffd700">середине паузы</strong> после каждой фазы
+                    сохраняются значения всех 8 каналов.<br><br>
+                    Используется для расчёта:<br>
+                    • <code>pH = k×(I₁×tok1_k + I₂×tok2_k) + b</code><br>
+                    • <code>R = I_cat / I_an</code> (метод Ratio)<br>
+                    • <code>Redox = f(snapshot)</code>
                 </p>
             </div>
 
             <div class="info-card">
-                <h3>🔄 Полный цикл</h3>
+                <h3>🔄 Типичный 2-фазный цикл</h3>
                 <p>
-                    <strong>Phase 1:</strong> Развёртка потенциала (катодный ток)<br>
-                    <strong>Pause 1:</strong> Snapshot в середине<br>
-                    <strong>Phase 2:</strong> Обратная развёртка (анодный ток)<br>
-                    <strong>Pause 2:</strong> Snapshot в середине<br>
+                    <strong style="color:#00d4ff">Phase 1:</strong> -5V → +5V (катодный ток)<br>
+                    <span style="color:#ffd700">● Snapshot 1</span> (I_cathode)<br><br>
+                    <strong style="color:#ff6b6b">Phase 2:</strong> +5V → -5V (анодный ток)<br>
+                    <span style="color:#ffd700">● Snapshot 2</span> (I_anode)<br><br>
                     <strong>→</strong> Расчёт pH, C%, Redox<br>
-                    <strong>→</strong> Вывод на AO (4-20 mA)
+                    <strong>→</strong> Запись в Modbus регистры<br>
+                    <strong>→</strong> Вывод на AO1-AO3 (4-20 mA)
                 </p>
             </div>
         </div>
     </div>
 
     <script>
-        // Phase configurations
-        const phases = [
-            { start_mV: -5000, end_mV: 5000, step_mV: 500, period_ms: 100, settle_ms: 50, pause_ms: 500 },
-            { start_mV: 5000, end_mV: -5000, step_mV: -500, period_ms: 100, settle_ms: 50, pause_ms: 500 },
-            { start_mV: -2500, end_mV: 2500, step_mV: 250, period_ms: 80, settle_ms: 40, pause_ms: 300 }
+        // Phase colors
+        const PHASE_COLORS = ['#00d4ff', '#ff6b6b', '#4ade80', '#ffd700', '#c084fc'];
+
+        // Default phase configurations
+        const defaultPhases = [
+            { enabled: true, start_mV: -5000, end_mV: 5000, step_mV: 500, period_ms: 100, settle_ms: 50, pause_ms: 500 },
+            { enabled: true, start_mV: 5000, end_mV: -5000, step_mV: -500, period_ms: 100, settle_ms: 50, pause_ms: 500 },
+            { enabled: false, start_mV: -2500, end_mV: 2500, step_mV: 250, period_ms: 80, settle_ms: 40, pause_ms: 300 },
+            { enabled: false, start_mV: 2500, end_mV: -2500, step_mV: -250, period_ms: 80, settle_ms: 40, pause_ms: 300 },
+            { enabled: false, start_mV: 0, end_mV: 5000, step_mV: 500, period_ms: 100, settle_ms: 50, pause_ms: 200 }
         ];
-        let currentPhase = 0;
+
+        let phases = JSON.parse(JSON.stringify(defaultPhases));
+        let currentView = 'full';
+        let numCycles = 2;
         let animationId = null;
         let animationProgress = 0;
 
         const canvas = document.getElementById('diagram');
         const ctx = canvas.getContext('2d');
+
+        // Generate phase control cards
+        function generatePhaseCards() {
+            const grid = document.getElementById('phasesGrid');
+            grid.innerHTML = '';
+
+            for (let i = 0; i < 5; i++) {
+                const phase = phases[i];
+                const card = document.createElement('div');
+                card.className = `phase-card ${phase.enabled ? 'active' : 'disabled'}`;
+                card.innerHTML = `
+                    <div class="phase-header">
+                        <span class="phase-title" style="color: ${PHASE_COLORS[i]}">Phase ${i + 1}</span>
+                        <div class="phase-toggle ${phase.enabled ? 'on' : ''}" data-phase="${i}"></div>
+                    </div>
+                    <div class="phase-inputs">
+                        <div class="phase-input">
+                            <label>Start mV</label>
+                            <input type="number" data-phase="${i}" data-param="start_mV" value="${phase.start_mV}" step="100">
+                        </div>
+                        <div class="phase-input">
+                            <label>End mV</label>
+                            <input type="number" data-phase="${i}" data-param="end_mV" value="${phase.end_mV}" step="100">
+                        </div>
+                        <div class="phase-input">
+                            <label>Step mV</label>
+                            <input type="number" data-phase="${i}" data-param="step_mV" value="${phase.step_mV}" step="50">
+                        </div>
+                        <div class="phase-input">
+                            <label>Period ms</label>
+                            <input type="number" data-phase="${i}" data-param="period_ms" value="${phase.period_ms}" step="10">
+                        </div>
+                        <div class="phase-input">
+                            <label>Settle ms</label>
+                            <input type="number" data-phase="${i}" data-param="settle_ms" value="${phase.settle_ms}" step="10">
+                        </div>
+                        <div class="phase-input">
+                            <label>Pause ms</label>
+                            <input type="number" data-phase="${i}" data-param="pause_ms" value="${phase.pause_ms}" step="50">
+                        </div>
+                    </div>
+                    <div class="phase-time">
+                        Время: <span class="value">${calcPhaseTime(phase)} ms</span> |
+                        Шагов: <span class="value">${calcSteps(phase)}</span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            }
+
+            // Add event listeners
+            document.querySelectorAll('.phase-toggle').forEach(toggle => {
+                toggle.addEventListener('click', () => {
+                    const idx = parseInt(toggle.dataset.phase);
+                    phases[idx].enabled = !phases[idx].enabled;
+                    generatePhaseCards();
+                    updateInfo();
+                    draw();
+                });
+            });
+
+            document.querySelectorAll('.phase-inputs input').forEach(input => {
+                input.addEventListener('input', () => {
+                    const idx = parseInt(input.dataset.phase);
+                    const param = input.dataset.param;
+                    phases[idx][param] = parseInt(input.value) || 0;
+                    generatePhaseCards();
+                    updateInfo();
+                    draw();
+                });
+            });
+        }
+
+        // Calculate steps for a phase
+        function calcSteps(phase) {
+            if (!phase.enabled || phase.step_mV === 0) return 0;
+            return Math.abs(Math.floor((phase.end_mV - phase.start_mV) / phase.step_mV)) + 1;
+        }
+
+        // Calculate phase time
+        function calcPhaseTime(phase) {
+            if (!phase.enabled) return 0;
+            const steps = calcSteps(phase);
+            if (steps === 0) return 0;
+            return (steps - 1) * phase.period_ms + phase.pause_ms;
+        }
+
+        // Calculate total cycle time
+        function calcCycleTime() {
+            return phases.reduce((sum, p) => sum + calcPhaseTime(p), 0);
+        }
 
         // Set canvas resolution
         function resizeCanvas() {
@@ -353,49 +581,93 @@
             draw();
         }
 
-        // Get current phase params from inputs
-        function getParams() {
-            return {
-                start_mV: parseInt(document.getElementById('start_mV').value),
-                end_mV: parseInt(document.getElementById('end_mV').value),
-                step_mV: parseInt(document.getElementById('step_mV').value),
-                period_ms: parseInt(document.getElementById('period_ms').value),
-                settle_ms: parseInt(document.getElementById('settle_ms').value),
-                pause_ms: parseInt(document.getElementById('pause_ms').value)
-            };
-        }
-
-        // Calculate steps
-        function calcSteps(params) {
-            if (params.step_mV === 0) return 1;
-            return Math.abs(Math.floor((params.end_mV - params.start_mV) / params.step_mV)) + 1;
-        }
-
-        // Calculate phase time
-        function calcPhaseTime(params) {
-            const steps = calcSteps(params);
-            return (steps - 1) * params.period_ms + params.pause_ms;
-        }
-
         // Update info panel
         function updateInfo() {
-            const params = getParams();
-            const steps = calcSteps(params);
-            const phaseTime = calcPhaseTime(params);
+            const activePhases = phases.filter(p => p.enabled).length;
+            const cycleTime = calcCycleTime();
+            const totalTime = cycleTime * numCycles;
+            const totalMeasurements = phases.reduce((sum, p) => sum + calcSteps(p), 0) * numCycles;
+            const totalSnapshots = activePhases * numCycles;
 
-            // Calculate total cycle time (all active phases)
-            let cycleTime = 0;
-            phases.forEach((p, i) => {
-                if (i <= currentPhase || i < 2) { // At least 2 phases for pH
-                    cycleTime += calcPhaseTime(p);
-                }
-            });
-
-            document.getElementById('infoSteps').textContent = steps;
-            document.getElementById('infoPhaseTime').textContent = `${phaseTime} ms (${(phaseTime/1000).toFixed(2)} s)`;
+            document.getElementById('infoActivePhases').textContent = activePhases;
             document.getElementById('infoCycleTime').textContent = `${cycleTime} ms (${(cycleTime/1000).toFixed(2)} s)`;
-            document.getElementById('infoMeasurements').textContent = steps;
-            document.getElementById('infoSettle').textContent = `${params.settle_ms} ms`;
+            document.getElementById('infoTotalTime').textContent = `${totalTime} ms (${(totalTime/1000).toFixed(2)} s)`;
+            document.getElementById('infoTotalMeasurements').textContent = totalMeasurements;
+            document.getElementById('infoTotalSnapshots').textContent = totalSnapshots;
+        }
+
+        // Generate all data points for drawing
+        function generateData() {
+            const data = {
+                phases: [],
+                totalTime: 0
+            };
+
+            const cyclesToDraw = (currentView === 'full') ? numCycles : 1;
+            let t = 0;
+
+            for (let cycle = 0; cycle < cyclesToDraw; cycle++) {
+                for (let phaseIdx = 0; phaseIdx < 5; phaseIdx++) {
+                    const phase = phases[phaseIdx];
+
+                    // Filter by view mode
+                    if (currentView !== 'full' && currentView !== `phase${phaseIdx + 1}`) {
+                        if (phase.enabled) {
+                            t += calcPhaseTime(phase);
+                        }
+                        continue;
+                    }
+
+                    if (!phase.enabled) continue;
+
+                    const steps = calcSteps(phase);
+                    if (steps === 0) continue;
+
+                    const phaseData = {
+                        index: phaseIdx,
+                        cycle: cycle,
+                        color: PHASE_COLORS[phaseIdx],
+                        steps: [],
+                        pauseStart: 0,
+                        pauseEnd: 0,
+                        snapshotTime: 0,
+                        snapshotMV: phase.end_mV
+                    };
+
+                    let currentMV = phase.start_mV;
+                    for (let i = 0; i < steps; i++) {
+                        const stepStart = t;
+                        const measureTime = t + phase.settle_ms;
+                        const stepEnd = (i === steps - 1) ? t : t + phase.period_ms;
+
+                        phaseData.steps.push({
+                            mV: currentMV,
+                            tStart: stepStart,
+                            tMeasure: measureTime,
+                            tEnd: stepEnd
+                        });
+
+                        currentMV += phase.step_mV;
+                        if (i < steps - 1) t += phase.period_ms;
+                    }
+
+                    // Pause
+                    phaseData.pauseStart = t;
+                    phaseData.pauseEnd = t + phase.pause_ms;
+                    phaseData.snapshotTime = t + phase.pause_ms / 2;
+                    t += phase.pause_ms;
+
+                    data.phases.push(phaseData);
+                }
+
+                // Mark cycle boundary
+                if (cycle < cyclesToDraw - 1) {
+                    data.phases[data.phases.length - 1].cycleBoundary = t;
+                }
+            }
+
+            data.totalTime = t;
+            return data;
         }
 
         // Draw diagram
@@ -403,21 +675,26 @@
             const rect = canvas.getBoundingClientRect();
             const width = rect.width;
             const height = rect.height;
-            const params = getParams();
 
             // Clear
             ctx.fillStyle = '#0f0f23';
             ctx.fillRect(0, 0, width, height);
 
+            const data = generateData();
+            if (data.phases.length === 0 || data.totalTime === 0) {
+                ctx.fillStyle = '#666';
+                ctx.font = '16px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('Включите хотя бы одну фазу', width / 2, height / 2);
+                return;
+            }
+
             // Margins
-            const margin = { top: 40, right: 40, bottom: 60, left: 80 };
+            const margin = { top: 50, right: 50, bottom: 70, left: 80 };
             const plotWidth = width - margin.left - margin.right;
             const plotHeight = height - margin.top - margin.bottom;
 
-            // Calculate data
-            const steps = calcSteps(params);
-            const phaseTime = calcPhaseTime(params);
-            const totalTime = phaseTime;
+            const totalTime = data.totalTime;
 
             // Scales
             const xScale = (t) => margin.left + (t / totalTime) * plotWidth;
@@ -436,11 +713,19 @@
                 ctx.stroke();
 
                 // Labels
-                ctx.fillStyle = '#666';
+                ctx.fillStyle = '#555';
                 ctx.font = '11px monospace';
                 ctx.textAlign = 'right';
                 ctx.fillText(`${mV}`, margin.left - 10, y + 4);
             }
+
+            // Zero line
+            ctx.strokeStyle = '#3a5a7c';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(margin.left, yScale(0));
+            ctx.lineTo(width - margin.right, yScale(0));
+            ctx.stroke();
 
             // Y-axis label
             ctx.save();
@@ -456,157 +741,162 @@
             ctx.fillStyle = '#00d4ff';
             ctx.font = '12px sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('Время (ms)', width / 2, height - 10);
-
-            // Zero line
-            ctx.strokeStyle = '#3a5a7c';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.moveTo(margin.left, yScale(0));
-            ctx.lineTo(width - margin.right, yScale(0));
-            ctx.stroke();
-
-            // Generate step data
-            const stepData = [];
-            let t = 0;
-            let currentMV = params.start_mV;
-            const direction = params.step_mV > 0 ? 1 : -1;
-
-            for (let i = 0; i < steps; i++) {
-                const stepStart = t;
-                const measureTime = t + params.settle_ms;
-                const stepEnd = (i === steps - 1) ? t : t + params.period_ms;
-
-                stepData.push({
-                    step: i,
-                    mV: currentMV,
-                    tStart: stepStart,
-                    tMeasure: measureTime,
-                    tEnd: stepEnd
-                });
-
-                currentMV += params.step_mV;
-                if (i < steps - 1) t += params.period_ms;
-            }
-
-            // Pause zone
-            const pauseStart = t;
-            const pauseEnd = t + params.pause_ms;
-            const snapshotTime = t + params.pause_ms / 2;
-
-            // Draw pause zone
-            if (params.pause_ms > 0) {
-                ctx.fillStyle = 'rgba(255, 215, 0, 0.15)';
-                ctx.fillRect(xScale(pauseStart), margin.top, xScale(pauseEnd) - xScale(pauseStart), plotHeight);
-
-                // Pause label
-                ctx.fillStyle = '#ffd700';
-                ctx.font = '11px sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillText('PAUSE', xScale((pauseStart + pauseEnd) / 2), margin.top + 20);
-            }
+            ctx.fillText('Время (ms)', width / 2, height - 15);
 
             // Animated progress limit
             const animatedTime = progress * totalTime;
 
-            // Draw voltage steps (staircase)
-            ctx.strokeStyle = '#00d4ff';
-            ctx.lineWidth = 3;
-            ctx.beginPath();
+            // Draw phases
+            let prevEndMV = null;
+            let prevEndT = 0;
 
-            let lastX = margin.left;
-            let lastY = yScale(params.start_mV);
-            ctx.moveTo(lastX, lastY);
+            data.phases.forEach((phaseData, pIdx) => {
+                const color = phaseData.color;
 
-            for (let i = 0; i < stepData.length; i++) {
-                const step = stepData[i];
-                if (step.tStart > animatedTime) break;
-
-                const x1 = xScale(step.tStart);
-                const x2 = xScale(Math.min(step.tEnd, animatedTime));
-                const y = yScale(step.mV);
-
-                // Vertical transition
-                if (i > 0) {
-                    ctx.lineTo(x1, y);
+                // Draw pause zone
+                if (phaseData.pauseStart < animatedTime) {
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+                    const pauseX1 = xScale(phaseData.pauseStart);
+                    const pauseX2 = xScale(Math.min(phaseData.pauseEnd, animatedTime));
+                    ctx.fillRect(pauseX1, margin.top, pauseX2 - pauseX1, plotHeight);
                 }
-                // Horizontal hold
-                ctx.lineTo(x2, y);
-                lastX = x2;
-                lastY = y;
-            }
 
-            // Continue into pause
-            if (animatedTime > pauseStart) {
-                const pauseX = xScale(Math.min(animatedTime, pauseEnd));
-                ctx.lineTo(pauseX, lastY);
-            }
-
-            ctx.stroke();
-
-            // Draw settle time markers and measurement points
-            for (let i = 0; i < stepData.length; i++) {
-                const step = stepData[i];
-                if (step.tMeasure > animatedTime) continue;
-
-                const x = xScale(step.tStart);
-                const xMeasure = xScale(step.tMeasure);
-                const xEnd = xScale(step.tEnd);
-                const y = yScale(step.mV);
-
-                // Settle time zone (dashed)
-                ctx.strokeStyle = 'rgba(255, 107, 107, 0.5)';
-                ctx.lineWidth = 2;
-                ctx.setLineDash([4, 4]);
+                // Draw voltage steps
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 3;
                 ctx.beginPath();
-                ctx.moveTo(x, y - 8);
-                ctx.lineTo(xMeasure, y - 8);
-                ctx.stroke();
-                ctx.setLineDash([]);
 
-                // Measurement point
-                ctx.beginPath();
-                ctx.arc(xMeasure, y, 5, 0, Math.PI * 2);
-                ctx.fillStyle = '#4ade80';
-                ctx.fill();
-                ctx.strokeStyle = '#fff';
-                ctx.lineWidth = 1;
-                ctx.stroke();
-            }
+                let lastY = null;
+                let started = false;
 
-            // Snapshot point
-            if (params.pause_ms > 0 && animatedTime >= snapshotTime) {
-                const snapshotX = xScale(snapshotTime);
-                const snapshotY = yScale(params.end_mV);
+                phaseData.steps.forEach((step, i) => {
+                    if (step.tStart > animatedTime) return;
 
-                // Vertical line
-                ctx.strokeStyle = 'rgba(255, 215, 0, 0.5)';
-                ctx.lineWidth = 2;
-                ctx.setLineDash([5, 5]);
-                ctx.beginPath();
-                ctx.moveTo(snapshotX, margin.top);
-                ctx.lineTo(snapshotX, margin.top + plotHeight);
-                ctx.stroke();
-                ctx.setLineDash([]);
+                    const x1 = xScale(step.tStart);
+                    const x2 = xScale(Math.min(step.tEnd, animatedTime));
+                    const y = yScale(step.mV);
 
-                // Snapshot marker
-                ctx.beginPath();
-                ctx.arc(snapshotX, snapshotY, 10, 0, Math.PI * 2);
-                ctx.fillStyle = '#ffd700';
-                ctx.fill();
-                ctx.strokeStyle = '#fff';
-                ctx.lineWidth = 2;
+                    if (!started) {
+                        // Connect from previous phase
+                        if (prevEndMV !== null && pIdx > 0) {
+                            ctx.moveTo(xScale(prevEndT), yScale(prevEndMV));
+                            ctx.lineTo(x1, y);
+                        } else {
+                            ctx.moveTo(x1, y);
+                        }
+                        started = true;
+                    } else if (i > 0) {
+                        ctx.lineTo(x1, y);
+                    }
+                    ctx.lineTo(x2, y);
+                    lastY = y;
+                });
+
+                // Continue into pause
+                if (started && phaseData.pauseStart < animatedTime) {
+                    const lastStep = phaseData.steps[phaseData.steps.length - 1];
+                    const pauseX = xScale(Math.min(animatedTime, phaseData.pauseEnd));
+                    ctx.lineTo(pauseX, yScale(lastStep.mV));
+                    prevEndMV = lastStep.mV;
+                    prevEndT = phaseData.pauseEnd;
+                }
+
                 ctx.stroke();
 
-                // Label
-                ctx.fillStyle = '#ffd700';
-                ctx.font = 'bold 12px sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillText('SNAPSHOT', snapshotX, snapshotY - 20);
+                // Draw measurement points
+                phaseData.steps.forEach(step => {
+                    if (step.tMeasure > animatedTime) return;
+
+                    const x = xScale(step.tMeasure);
+                    const y = yScale(step.mV);
+
+                    ctx.beginPath();
+                    ctx.arc(x, y, 4, 0, Math.PI * 2);
+                    ctx.fillStyle = '#fff';
+                    ctx.fill();
+                    ctx.strokeStyle = color;
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                });
+
+                // Draw snapshot
+                if (phaseData.snapshotTime <= animatedTime && phaseData.pauseEnd <= animatedTime) {
+                    const snapshotX = xScale(phaseData.snapshotTime);
+                    const snapshotY = yScale(phaseData.snapshotMV);
+
+                    // Vertical line
+                    ctx.strokeStyle = 'rgba(255, 215, 0, 0.4)';
+                    ctx.lineWidth = 1;
+                    ctx.setLineDash([3, 3]);
+                    ctx.beginPath();
+                    ctx.moveTo(snapshotX, margin.top);
+                    ctx.lineTo(snapshotX, margin.top + plotHeight);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+
+                    // Snapshot marker
+                    ctx.beginPath();
+                    ctx.arc(snapshotX, snapshotY, 8, 0, Math.PI * 2);
+                    ctx.fillStyle = '#ffd700';
+                    ctx.fill();
+                    ctx.strokeStyle = '#fff';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+
+                    // Label
+                    ctx.fillStyle = '#ffd700';
+                    ctx.font = 'bold 10px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(`S${phaseData.cycle + 1}.${phaseData.index + 1}`, snapshotX, snapshotY - 15);
+                }
+
+                // Draw cycle boundary
+                if (phaseData.cycleBoundary && phaseData.cycleBoundary <= animatedTime) {
+                    const bx = xScale(phaseData.cycleBoundary);
+                    ctx.strokeStyle = 'rgba(255, 107, 107, 0.5)';
+                    ctx.lineWidth = 2;
+                    ctx.setLineDash([8, 4]);
+                    ctx.beginPath();
+                    ctx.moveTo(bx, margin.top);
+                    ctx.lineTo(bx, margin.top + plotHeight);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+
+                    // Cycle label
+                    ctx.fillStyle = '#ff6b6b';
+                    ctx.font = 'bold 12px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(`Цикл ${phaseData.cycle + 1} →`, bx, margin.top - 10);
+                }
+            });
+
+            // Phase labels at top
+            let labelT = 0;
+            const cyclesToDraw = (currentView === 'full') ? numCycles : 1;
+
+            for (let cycle = 0; cycle < cyclesToDraw; cycle++) {
+                for (let i = 0; i < 5; i++) {
+                    const phase = phases[i];
+                    if (!phase.enabled) continue;
+                    if (currentView !== 'full' && currentView !== `phase${i + 1}`) {
+                        labelT += calcPhaseTime(phase);
+                        continue;
+                    }
+
+                    const phaseTime = calcPhaseTime(phase);
+                    const labelX = xScale(labelT + phaseTime / 2);
+
+                    ctx.fillStyle = PHASE_COLORS[i];
+                    ctx.font = 'bold 11px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(`P${i + 1}`, labelX, margin.top - 5);
+
+                    labelT += phaseTime;
+                }
             }
 
             // Time axis labels
-            ctx.fillStyle = '#888';
+            ctx.fillStyle = '#666';
             ctx.font = '10px monospace';
             ctx.textAlign = 'center';
             const timeStep = Math.ceil(totalTime / 10 / 100) * 100;
@@ -614,33 +904,32 @@
                 const x = xScale(t);
                 ctx.fillText(`${t}`, x, height - margin.bottom + 20);
 
-                // Tick
-                ctx.strokeStyle = '#444';
+                ctx.strokeStyle = '#333';
                 ctx.beginPath();
                 ctx.moveTo(x, height - margin.bottom);
                 ctx.lineTo(x, height - margin.bottom + 5);
                 ctx.stroke();
             }
 
-            // Phase indicator
-            ctx.fillStyle = '#00d4ff';
+            // Title
+            ctx.fillStyle = '#fff';
             ctx.font = 'bold 14px sans-serif';
             ctx.textAlign = 'left';
-            ctx.fillText(`Phase ${currentPhase + 1}: ${params.start_mV} → ${params.end_mV} mV`, margin.left, 25);
+            const viewTitle = currentView === 'full'
+                ? `Полный цикл (${numCycles} ${numCycles === 1 ? 'цикл' : 'цикла'})`
+                : `Phase ${currentView.replace('phase', '')}`;
+            ctx.fillText(viewTitle, margin.left, 25);
 
-            // Step counter
-            const currentStep = Math.min(
-                stepData.filter(s => s.tStart <= animatedTime).length,
-                steps
-            );
+            // Progress info
             ctx.textAlign = 'right';
-            ctx.fillText(`Step: ${currentStep}/${steps}`, width - margin.right, 25);
+            ctx.fillStyle = '#888';
+            ctx.fillText(`${Math.round(animatedTime)} / ${totalTime} ms`, width - margin.right, 25);
         }
 
         // Animation
         function animate() {
             const speed = parseInt(document.getElementById('speed').value);
-            animationProgress += 0.005 * speed;
+            animationProgress += 0.003 * speed;
 
             if (animationProgress >= 1) {
                 animationProgress = 1;
@@ -660,48 +949,46 @@
                 animationId = null;
                 document.getElementById('btnAnimate').textContent = '▶ Анимация';
             } else {
-                animationProgress = 0;
-                document.getElementById('btnAnimate').textContent = '⏹ Стоп';
+                if (animationProgress >= 1) animationProgress = 0;
+                document.getElementById('btnAnimate').textContent = '⏸ Пауза';
                 animate();
             }
         }
 
-        // Phase tab switching
-        document.querySelectorAll('.phase-tab').forEach(tab => {
-            tab.addEventListener('click', () => {
-                document.querySelectorAll('.phase-tab').forEach(t => t.classList.remove('active'));
-                tab.classList.add('active');
-                currentPhase = parseInt(tab.dataset.phase);
+        function resetAnimation() {
+            if (animationId) {
+                cancelAnimationFrame(animationId);
+                animationId = null;
+            }
+            animationProgress = 0;
+            document.getElementById('btnAnimate').textContent = '▶ Анимация';
+            draw(1);
+        }
 
-                // Load phase params
-                const p = phases[currentPhase];
-                document.getElementById('start_mV').value = p.start_mV;
-                document.getElementById('end_mV').value = p.end_mV;
-                document.getElementById('step_mV').value = p.step_mV;
-                document.getElementById('period_ms').value = p.period_ms;
-                document.getElementById('settle_ms').value = p.settle_ms;
-                document.getElementById('pause_ms').value = p.pause_ms;
-
-                updateInfo();
-                draw();
+        // View mode switching
+        document.querySelectorAll('.view-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentView = btn.dataset.view;
+                resetAnimation();
             });
         });
 
-        // Input change handlers
-        document.querySelectorAll('#controls input').forEach(input => {
-            input.addEventListener('input', () => {
-                // Save to current phase
-                phases[currentPhase] = getParams();
-                updateInfo();
-                draw();
-            });
+        // Cycles selector
+        document.getElementById('numCycles').addEventListener('change', (e) => {
+            numCycles = parseInt(e.target.value);
+            updateInfo();
+            draw();
         });
 
         // Event listeners
         document.getElementById('btnAnimate').addEventListener('click', toggleAnimation);
+        document.getElementById('btnReset').addEventListener('click', resetAnimation);
         window.addEventListener('resize', resizeCanvas);
 
-        // Initial draw
+        // Initial setup
+        generatePhaseCards();
         resizeCanvas();
         updateInfo();
     </script>
